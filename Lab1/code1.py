@@ -1,9 +1,3 @@
-QQQueue = [1,2,3]
-QQQueue.append(1)
-print(QQQueue)
-QQQueue.pop(0)
-print(QQQueue)
-
 from typing import Generic, TypeVar
 
 T = TypeVar("T")
@@ -53,8 +47,41 @@ def pop(stack: list[T]) -> tuple[T, list[T]]:
     return item, stack[:-1]
 
 
+
 if __name__ == "__main__":
-    q = Queue()
+    # ООП
+    q: Queue[int] = Queue()
     q.enqueue(1)
     q.enqueue(2)
-    print(q)
+    q.enqueue(3)
+    print("queue:", q.queue)
+    print("удаляем:",q.dequeue())
+    print("queue:", q.queue)
+
+    s: Stack[str] = Stack()
+    s.push("a")
+    s.push("b")
+    s.push("c")
+    print("stack:", s.stack)
+    print("удаляем:", s.pop())
+    print("stack:", s.stack)
+
+    # функциональный стиль
+    print()
+    q2: list[int] = []
+    q2 = enqueue(q2, 1)
+    q2 = enqueue(q2, 2)
+    q2 = enqueue(q2, 3)
+    print("queue:", q2)
+    item, q2 = dequeue(q2)
+    print("удаляем:", item)
+    print("queue:", q2)
+
+    s2: list[str] = []
+    s2 = push(s2, "a")
+    s2 = push(s2, "b")
+    s2 = push(s2, "c")
+    print("stack:", s2)
+    top, s2 = pop(s2)
+    print("удаляем:", top)
+    print("stack:", s2)
