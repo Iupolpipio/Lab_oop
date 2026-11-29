@@ -43,8 +43,7 @@ def push(stack: list[T], item: T) -> list[T]:
 
 
 def pop(stack: list[T]) -> tuple[T, list[T]]:
-    item = stack[-1]
-    return item, stack[:-1]
+    return stack[-1], stack[:-1]
 
 
 
