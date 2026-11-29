@@ -33,6 +33,26 @@ class Stack(Generic[T]):
         return self.stack.pop()
 
 
+# функциональный стиль
+
+def enqueue(queue: list[T], item: T) -> list[T]:
+    return queue + [item]
+
+
+def dequeue(queue: list[T]) -> tuple[T, list[T]]:
+    item = queue[0]
+    return item, queue[1:]
+
+
+def push(stack: list[T], item: T) -> list[T]:
+    return stack + [item]
+
+
+def pop(stack: list[T]) -> tuple[T, list[T]]:
+    item = stack[-1]
+    return item, stack[:-1]
+
+
 if __name__ == "__main__":
     q = Queue()
     q.enqueue(1)
